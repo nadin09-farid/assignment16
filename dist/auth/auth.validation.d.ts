@@ -1,0 +1,19 @@
+import z from "zod";
+export declare const loginSchema: {
+    body: z.ZodObject<{
+        email: z.ZodEmail;
+        password: z.ZodString;
+    }, z.z.core.$strict>;
+};
+export declare const signupSchema: {
+    body: z.ZodObject<{
+        email: z.ZodEmail;
+        password: z.ZodString;
+        userName: z.ZodString;
+        confirmPassword: z.ZodString;
+        age: z.ZodOptional<z.ZodOptional<z.ZodNumber>>;
+        gender: z.ZodOptional<z.ZodOptional<z.ZodEnum<typeof import("../common/enums/user.enums.js").GenderEnum>>>;
+        phone: z.ZodOptional<z.ZodOptional<z.ZodString>>;
+    }, z.z.core.$strict>;
+};
+//# sourceMappingURL=auth.validation.d.ts.map
