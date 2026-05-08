@@ -16,4 +16,15 @@ export declare const signupSchema: {
         phone: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     }, z.z.core.$strict>;
 };
+export declare const confirmEmailSchema: {
+    body: z.ZodObject<{
+        email: z.ZodEmail;
+        otp: z.ZodString;
+    }, z.z.core.$strip>;
+};
+export declare const resendConfirmEmailSchema: {
+    body: z.ZodObject<{
+        email: z.ZodEmail;
+    }, z.z.core.$strip>;
+};
 //# sourceMappingURL=auth.validation.d.ts.map

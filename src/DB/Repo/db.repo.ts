@@ -1,4 +1,4 @@
-import type { CreateOptions, Model, ProjectionType, QueryFilter, QueryOptions } from "mongoose";
+import type { CreateOptions, Model, MongooseUpdateQueryOptions, ProjectionType, QueryFilter, QueryOptions, Types, UpdateQuery } from "mongoose";
 
 
 
@@ -18,6 +18,33 @@ abstract class DBRepo<T> {
         options?: QueryOptions<T>;
     }) {
         return await this.Model.findOne(filter , projection , options);
+    }
+
+
+    public async findById({
+        id ,
+        projection ,
+        options,
+    } : {
+        id :string | Types.ObjectId;
+        projection?: ProjectionType<T> | null | undefined;
+        options?: QueryOptions<T>;
+    }) {
+        return await this.Model.findById(id , projection , options);
+    }
+
+    public async updateOne({
+        filter,
+        update,
+        options
+    } : {
+        filter: QueryFilter<T>;
+        update: UpdateQuery<T>;
+        options? : MongooseUpdateQueryOptions;
+    }){
+        return await this.Model.updateOne(filter,
+        update,
+        options);
     }
 }
 export default DBRepo; 

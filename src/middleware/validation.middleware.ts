@@ -42,5 +42,6 @@ export const commonValidationFields = {
             age: z.number().positive().optional(),
             gender: z.enum(GenderEnum).optional(),
             phone: z.string().regex(new RegExp(/^(\+201|00201|01)(0|1|2|5)\d{8}$/)).optional(),
+            otp : z.string().regex(new RegExp(/\d{6}/)),
 
 }

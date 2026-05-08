@@ -5,5 +5,6 @@ declare class UserRepo extends DBRepo<IUser> {
     constructor();
     checkUserExists(id: ObjectId): Promise<boolean>;
 }
-export default UserRepo;
+declare const _default: UserRepo;
+export default _default;
 //# sourceMappingURL=user.repo.d.ts.map

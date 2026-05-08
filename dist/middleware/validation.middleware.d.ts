@@ -11,6 +11,7 @@ export declare const commonValidationFields: {
     age: z.ZodOptional<z.ZodNumber>;
     gender: z.ZodOptional<z.ZodEnum<typeof GenderEnum>>;
     phone: z.ZodOptional<z.ZodString>;
+    otp: z.ZodString;
 };
 export {};
 //# sourceMappingURL=validation.middleware.d.ts.map

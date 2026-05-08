@@ -21,4 +21,15 @@ export const signupSchema = {
         error: 'Confirm Password Doesnot match password',
     })
 };
+export const confirmEmailSchema = {
+    body: z.object({
+        email: commonValidationFields.email,
+        otp: commonValidationFields.otp,
+    })
+};
+export const resendConfirmEmailSchema = {
+    body: z.object({
+        email: commonValidationFields.email,
+    })
+};
 //# sourceMappingURL=auth.validation.js.map
