@@ -2,11 +2,14 @@ import type { Types } from "mongoose";
 import redisService from "../../DB/Redis/redis.service.js";
 import userRepo from "../../DB/Repo/user.repo.js";
 import type { JwtPayload } from "jsonwebtoken";
+import s3bucketService from "../../common/S3Bucket/s3bucket.service.js";
 
 
 class UserService {
     private _userRepo = userRepo;
     private _redisService = redisService;
+    private _s3BucketService = s3bucketService;
+    
     async logout(
         userId: string | Types.ObjectId,
         tokenData : JwtPayload,
@@ -29,6 +32,10 @@ class UserService {
             });
         }
     }
-};
+
+    async uploadProfilePic(file : Express.Multer.File){
+        return await this._s3BucketService.uploadFile(file);
+    }
+}
 
 export default new UserService();

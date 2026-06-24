@@ -67,7 +67,7 @@ export function authentication (tokenTypeParam = TokenType.access){
             };
 
 
-            if(new Date(verifiedToken.iat! * 1000) < user.changeCreditTime){
+            if(new Date(verifiedToken.iat! * 1000) < user.changeCreditTime!){
                 throw new UnauthorizedException('You need to login again');
             }
 

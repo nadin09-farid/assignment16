@@ -1,4 +1,17 @@
+import { GraphQLError } from "graphql";
 import CustomErr from "./custom.error.js";
+
+
+
+export function MapGQLError (err : CustomErr){
+    throw new GraphQLError(err.message || 'Internal Server Error' , {
+        extensions : {
+            statusCode : err.statusCode || 500 , 
+            cause : err.cause,
+            stack : err.stack,
+        },
+    });
+}
 
 export class BadRequestException extends CustomErr{
     constructor(

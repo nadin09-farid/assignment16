@@ -11,12 +11,15 @@ import redisService from "../../DB/Redis/redis.service.js";
 import { OAuth2Client } from "google-auth-library";
 import { ProviderEnum } from "../../common/enums/user.enums.js";
 import { TokenType } from "../../common/enums/token.enum.js";
+import notificationService from '../../common/notification/notification.service.js';
 
 class AuthService { 
     private _userRepo = UserRepo;
     private _tokenService = tokenService;
     private _mailService = MailService;
     private _redisService = redisService;
+    private _notificationService = notificationService;
+
     constructor(){}
 
     public async signup(bodyData : SignupDtp) : Promise<IHUser>{
@@ -62,6 +65,19 @@ class AuthService {
         });
         if(!isPasswordValid){
             throw new NotFoundException('Invalid Info');
+        }
+
+        if(body.FCM){
+            await this._redisService.addFCMTokenToSet(user._id , body.FCM);
+
+            const tokens = await this._redisService.getMemberFCMToken(user._id);
+            await this._notificationService.sendNotifications({
+                tokens,
+                data: {
+                    title : 'User Logged IN' , 
+                    body : `New Log In at ${new Date()}`,
+                },
+            });
         }
         return this._tokenService.generateAccessAndRefreshTokens(user);
     }
@@ -254,6 +270,24 @@ class AuthService {
         result: this._tokenService.generateAccessAndRefreshTokens(newUser!) }; 
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

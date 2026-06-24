@@ -1,4 +1,4 @@
-import type { CreateOptions, Model, MongooseUpdateQueryOptions, ProjectionType, QueryFilter, QueryOptions, Types, UpdateQuery } from "mongoose";
+import type { CreateOptions, HydratedDocument, Model, MongooseUpdateQueryOptions, ProjectionType, QueryFilter, QueryOptions, Types, UpdateQuery } from "mongoose";
 
 
 
@@ -20,6 +20,17 @@ abstract class DBRepo<T> {
         return await this.Model.findOne(filter , projection , options);
     }
 
+    public async find({
+        filter ,
+        projection ,
+        options,
+    } : {
+        filter? :QueryFilter<T>;
+        projection?: ProjectionType<T> | null | undefined;
+        options?: QueryOptions<T>;
+    }) {
+        return await this.Model.find(filter , projection , options);
+    }
 
     public async findById({
         id ,
@@ -45,6 +56,13 @@ abstract class DBRepo<T> {
         return await this.Model.updateOne(filter,
         update,
         options);
+    }
+
+    getDBDoc(data: T){
+        return new this.Model(data);
+    }
+    async saveDBDoc(doc : HydratedDocument<T>){
+        return await doc.save();
     }
 }
 export default DBRepo; 

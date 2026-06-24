@@ -1,1 +1,0 @@
-{"version":3,"file":"express.interface.d.ts","sourceRoot":"","sources":["../../../src/common/interfaces/express.interface.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,UAAU,EAAE,MAAM,cAAc,CAAC;AAC/C,OAAO,KAAK,EAAE,MAAM,EAAE,MAAM,+BAA+B,CAAC;AAI5D,OAAO,QAAQ,2BAA2B,CAAC;IACvC,UAAU,OAAO;QACb,IAAI,EAAE,MAAM,CAAC;QACb,YAAY,EAAG,UAAU,CAAC;KAC7B;CAEJ"}

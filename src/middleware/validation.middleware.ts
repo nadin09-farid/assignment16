@@ -1,7 +1,8 @@
 import type { Request ,Response , NextFunction } from "express";
 import { z , type ZodType , type ZodError } from "zod";
-import { BadRequestException } from "../common/exceptions/domain.exception.js";
+import { BadRequestException, MapGQLError } from "../common/exceptions/domain.exception.js";
 import { GenderEnum } from "../common/enums/user.enums.js";
+import { Types } from "mongoose";
 
 type KeyReqType = keyof Request;
 
@@ -15,6 +16,11 @@ export function validation (
             if(validationSchema[key] == undefined){
                 continue;
             }
+
+            if (key === 'body' && req.files) {
+                req.body.files = req.files;
+}
+
 
             const validationResult = validationSchema[key].safeParse(req[key]);
             if(!validationResult.success){
@@ -33,6 +39,24 @@ export function validation (
         next();
     }
 };
+export function validationGQL <T= any> (
+    validationSchema : ZodType,
+    value : T
+){
+    const validationResult = validationSchema.safeParse(value);
+
+    if(!validationResult.success){
+        MapGQLError(
+            new BadRequestException(
+                'Validatioonn ERRoR',
+                validationResult.error.issues.map((ele) => {
+                    return {path : ele.path , message : ele.message};
+                }),
+            ),
+        );
+    }
+}
+
 
 export const commonValidationFields = {
             userName : z.string().min(3).max(10),
@@ -43,5 +67,9 @@ export const commonValidationFields = {
             gender: z.enum(GenderEnum).optional(),
             phone: z.string().regex(new RegExp(/^(\+201|00201|01)(0|1|2|5)\d{8}$/)).optional(),
             otp : z.string().regex(new RegExp(/\d{6}/)),
+            id: z.object({id : z.string()})
+            .refine((args) =>{
+                Types.ObjectId.isValid(args.id) , 'Invalid ObjectId'
+            })
 
 }

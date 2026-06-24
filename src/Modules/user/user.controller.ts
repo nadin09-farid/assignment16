@@ -4,12 +4,32 @@ import successResponse from '../../common/response/success.response.js';
 import { validation } from '../../middleware/validation.middleware.js';
 import { logoutSchema } from './user.validation.js';
 import userService from './user.service.js';
+import cloudFileUpload from '../../common/multer/multer.config.js';
+import { StorgaeApprochEnum } from '../../common/enums/multer.enum.js';
+import { allowedFileFormats } from '../../common/multer/multer.validation.js';
 
 const userRouter = express.Router();
 
 userRouter.get('/' , authentication() , (req , res) =>{
     return successResponse({res , msg:' User Page ...' , data: req.user , statusCode: 200});
 });
+
+
+
+userRouter.post('/upload-profile-pic' , 
+    authentication(),
+    // cloudFileUpload({storageApproch: StorgaeApprochEnum.Disk}).single('profilePic'),
+    cloudFileUpload({
+        storageApproch: StorgaeApprochEnum.Memory , 
+        allowedFileFormate: allowedFileFormats.img ,
+        fileSize : 25,
+    }).single('profilePic'),
+    async (req, res) => {
+        const result = await userService.uploadProfilePic(req.file as Express.Multer.File);
+        return successResponse({res , msg: 'Uploaded' , statusCode : 201 , data : result});
+    },
+);
+
 
 userRouter.post('/logout' , 
     authentication() , 

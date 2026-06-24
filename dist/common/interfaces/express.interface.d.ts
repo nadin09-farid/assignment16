@@ -1,9 +1,0 @@
-import type { JwtPayload } from "jsonwebtoken";
-import type { IHUser } from "../../DB/Models/User.Model.js";
-declare module 'express-serve-static-core' {
-    interface Request {
-        user: IHUser;
-        tokenPayload: JwtPayload;
-    }
-}
-//# sourceMappingURL=express.interface.d.ts.map
