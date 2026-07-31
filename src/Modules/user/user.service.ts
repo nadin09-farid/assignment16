@@ -5,11 +5,14 @@ import type { JwtPayload } from "jsonwebtoken";
 import s3bucketService from "../../common/S3Bucket/s3bucket.service.js";
 import type { IHUser } from "../../DB/Models/User.Model.js";
 import type { ProfilePicDtp } from "./user.dto.js";
+import chatRepo from "../../DB/Repo/chat.repo.js";
+import { ChatTypeEnum } from "../../common/enums/chat.enum.js";
 
 class UserService {
   private _userRepo = userRepo;
   private _redisService = redisService;
   private _s3BucketService = s3bucketService;
+  private _chatRepo = chatRepo;
 
   async logout(
     userId: string | Types.ObjectId,
@@ -31,6 +34,17 @@ class UserService {
         exValue: 60 * 60 * 24 * 365 - (Date.now() / 1000 - tokenData.iat!),
       });
     }
+  }
+
+  async getUserData(user: IHUser) {
+    await user.populate([{ path: "friends" }]);
+    const groups = await this._chatRepo.find({
+      filter: {
+        participants: { $in: [user._id] },
+        type: ChatTypeEnum.OVM,
+      },
+    });
+    return { user, groups };
   }
 
   async uploadProfilePic(file: Express.Multer.File, user: IHUser) {

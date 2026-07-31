@@ -7,8 +7,10 @@ import userService from "./user.service.js";
 import cloudFileUpload from "../../common/multer/multer.config.js";
 import { StorgaeApprochEnum } from "../../common/enums/multer.enum.js";
 import { allowedFileFormats } from "../../common/multer/multer.validation.js";
+import chatController from "../chat/chat.controller.js";
 
 const userRouter = express.Router();
+userRouter.use("/:userId/chat", chatController);
 
 userRouter.get("/", authentication(), (req, res) => {
   return successResponse({

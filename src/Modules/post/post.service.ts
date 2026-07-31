@@ -132,23 +132,23 @@ class PostService {
       await this._s3Bucket.deleteFiles(removedFiles);
     }
 
-    for (const tag of bodyData.tags || []) {
-      // const tokens = await this._redisService.getUserBrowserTokens(tag);
-      const tokens = await this._redisService.getMemberFCMToken(tag);
+    // for (const tag of bodyData.tags || []) {
+    //   // const tokens = await this._redisService.getUserBrowserTokens(tag);
+    //   // const tokens = await this._redisService.getMemberFCMToken(tag);
 
-      if (tokens.length) {
-        await this._notificationRepo.sendNotifications({
-          tokens,
-          data: {
-            title: "Mention",
-            body: JSON.stringify({
-              postId: post?._id,
-              message: "You Have Been Mentioned",
-            }),
-          },
-        });
-      }
-    }
+    //   if (tokens.length) {
+    //     await this._notificationRepo.sendNotifications({
+    //       tokens,
+    //       data: {
+    //         title: "Mention",
+    //         body: JSON.stringify({
+    //           postId: post?._id,
+    //           message: "You Have Been Mentioned",
+    //         }),
+    //       },
+    //     });
+    //   }
+    // }
 
     return await this._postRepo.findOneAndUpdate({
       filter: { _id: postId },
